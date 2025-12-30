@@ -1,0 +1,322 @@
+# Source Registry Configuration
+# Defines all data sources for the Market Sentiment Analysis pipeline
+# Participant Profiles: institutional, media, retail, social, market_data
+
+sources:
+  # ============================================================
+  # INSTITUTIONAL SOURCES (High Priority, High Weight)
+  # ============================================================
+
+  # SEC EDGAR - Structured Disclosure
+  sec_edgar:
+    source_id: "sec_edgar"
+    name: "SEC EDGAR 8-K Filings"
+    url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&company=&dateb=&owner=include&count=40&output=atom"
+    source_type: "atom"
+    update_cadence: "10min"
+    participant_profile: "institutional"
+    signal_type: "primary"
+    base_weight: 1.0
+    half_life_hours: 24
+    reliability_score: 0.95
+    manipulation_risk: 0.05
+    fetch_policy:
+      rate_limit: 10
+      require_user_agent: true
+      respect_fair_access: true
+    enabled: true
+
+  # Federal Reserve - Policy Communications
+  fed_press:
+    source_id: "fed_press"
+    name: "Federal Reserve Press Releases"
+    url: "https://www.federalreserve.gov/feeds/press_all.xml"
+    source_type: "rss"
+    update_cadence: "1hour"
+    participant_profile: "institutional"
+    signal_type: "policy"
+    base_weight: 1.0
+    half_life_hours: 48
+    reliability_score: 0.99
+    manipulation_risk: 0.0
+    fetch_policy:
+      rate_limit: 1
+      require_user_agent: false
+    enabled: true
+
+  fed_speeches:
+    source_id: "fed_speeches"
+    name: "Federal Reserve Speeches"
+    url: "https://www.federalreserve.gov/feeds/speeches.xml"
+    source_type: "rss"
+    update_cadence: "1hour"
+    participant_profile: "institutional"
+    signal_type: "policy"
+    base_weight: 0.9
+    half_life_hours: 72
+    reliability_score: 0.99
+    manipulation_risk: 0.0
+    fetch_policy:
+      rate_limit: 1
+      require_user_agent: false
+    enabled: true
+
+  # BLS - Macro Releases
+  bls_releases:
+    source_id: "bls_releases"
+    name: "Bureau of Labor Statistics Releases"
+    url: "https://www.bls.gov/bls/newsrels.htm"
+    source_type: "web_scrape"
+    update_cadence: "1hour"
+    participant_profile: "institutional"
+    signal_type: "macro"
+    base_weight: 1.0
+    half_life_hours: 24
+    reliability_score: 0.99
+    manipulation_risk: 0.0
+    fetch_policy:
+      rate_limit: 1
+      require_user_agent: true
+    enabled: true
+
+  # BEA - Economic Analysis
+  bea_releases:
+    source_id: "bea_releases"
+    name: "Bureau of Economic Analysis Releases"
+    url: "https://apps.bea.gov/rss/rss.xml"
+    source_type: "rss"
+    update_cadence: "1hour"
+    participant_profile: "institutional"
+    signal_type: "macro"
+    base_weight: 0.9
+    half_life_hours: 24
+    reliability_score: 0.99
+    manipulation_risk: 0.0
+    fetch_policy:
+      rate_limit: 1
+      require_user_agent: false
+    enabled: true
+
+  # ============================================================
+  # MEDIA SOURCES (Medium-High Weight, News/Narrative)
+  # ============================================================
+
+  # Yahoo Finance
+  news_yahoo_finance:
+    source_id: "news_yahoo_finance"
+    name: "Yahoo Finance"
+    url: "https://finance.yahoo.com/rss/topstories"
+    source_type: "rss"
+    update_cadence: "15min"
+    participant_profile: "media"
+    signal_type: "narrative"
+    base_weight: 0.6
+    half_life_hours: 4
+    reliability_score: 0.7
+    manipulation_risk: 0.3
+    fetch_policy:
+      rate_limit: 2
+      require_user_agent: true
+    enabled: true
+
+  # MarketWatch
+  news_marketwatch:
+    source_id: "news_marketwatch"
+    name: "MarketWatch Top Stories"
+    url: "https://feeds.marketwatch.com/marketwatch/topstories"
+    source_type: "rss"
+    update_cadence: "15min"
+    participant_profile: "media"
+    signal_type: "narrative"
+    base_weight: 0.6
+    half_life_hours: 4
+    reliability_score: 0.7
+    manipulation_risk: 0.3
+    fetch_policy:
+      rate_limit: 2
+      require_user_agent: true
+    enabled: true
+
+  # CNBC Top News
+  news_cnbc_top:
+    source_id: "news_cnbc_top"
+    name: "CNBC Top News"
+    url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+    source_type: "rss"
+    update_cadence: "15min"
+    participant_profile: "media"
+    signal_type: "narrative"
+    base_weight: 0.5
+    half_life_hours: 4
+    reliability_score: 0.7
+    manipulation_risk: 0.3
+    fetch_policy:
+      rate_limit: 2
+      require_user_agent: true
+    enabled: true
+
+  # CNBC Economy
+  news_cnbc_economy:
+    source_id: "news_cnbc_economy"
+    name: "CNBC Economy"
+    url: "https://www.cnbc.com/id/20910258/device/rss/rss.html"
+    source_type: "rss"
+    update_cadence: "15min"
+    participant_profile: "media"
+    signal_type: "narrative"
+    base_weight: 0.6
+    half_life_hours: 4
+    reliability_score: 0.7
+    manipulation_risk: 0.3
+    fetch_policy:
+      rate_limit: 2
+      require_user_agent: true
+    enabled: true
+
+  # ============================================================
+  # RETAIL SOURCES (Lower Weight, Retail Investor Sentiment)
+  # ============================================================
+
+  # Reddit WallStreetBets
+  reddit_wsb:
+    source_id: "reddit_wsb"
+    name: "Reddit WallStreetBets"
+    url: "https://www.reddit.com/r/wallstreetbets/new.rss"
+    source_type: "rss"
+    update_cadence: "15min"
+    participant_profile: "retail"
+    signal_type: "narrative"
+    base_weight: 0.4
+    half_life_hours: 3
+    reliability_score: 0.4
+    manipulation_risk: 0.7
+    fetch_policy:
+      rate_limit: 1
+      require_user_agent: true
+    enabled: true
+
+  # Reddit Stocks
+  reddit_stocks:
+    source_id: "reddit_stocks"
+    name: "Reddit Stocks"
+    url: "https://www.reddit.com/r/stocks/new.rss"
+    source_type: "rss"
+    update_cadence: "15min"
+    participant_profile: "retail"
+    signal_type: "narrative"
+    base_weight: 0.35
+    half_life_hours: 3
+    reliability_score: 0.5
+    manipulation_risk: 0.5
+    fetch_policy:
+      rate_limit: 1
+      require_user_agent: true
+    enabled: true
+
+  # ============================================================
+  # SOCIAL SOURCES (Low Weight, Fast-Moving Sentiment)
+  # ============================================================
+
+  # Twitter/X via Nitter (unstable, may need instance rotation)
+  twitter_finance:
+    source_id: "twitter_finance"
+    name: "Twitter Finance (via Nitter)"
+    url: ""  # Dynamic based on accounts
+    source_type: "rss"
+    update_cadence: "10min"
+    participant_profile: "social"
+    signal_type: "narrative"
+    base_weight: 0.3
+    half_life_hours: 2
+    reliability_score: 0.5
+    manipulation_risk: 0.6
+    fetch_policy:
+      rate_limit: 1
+      require_user_agent: true
+    enabled: true
+
+  # ============================================================
+  # MARKET DATA (Regime Indicators)
+  # ============================================================
+
+  # CBOE VIX
+  cboe_vix:
+    source_id: "cboe_vix"
+    name: "CBOE VIX Historical Data"
+    url: "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+    source_type: "csv"
+    update_cadence: "daily"
+    participant_profile: "market_data"
+    signal_type: "regime"
+    base_weight: 1.0
+    half_life_hours: 168
+    reliability_score: 0.99
+    manipulation_risk: 0.0
+    fetch_policy:
+      rate_limit: 1
+      require_user_agent: false
+    enabled: true
+
+# ============================================================
+# AGGREGATION CONFIGURATION
+# ============================================================
+
+# Aggregation weights by signal type
+signal_weights:
+  primary: 1.0
+  policy: 1.0
+  macro: 0.9
+  regime: 0.8
+  narrative: 0.3
+
+# Weights by participant profile
+profile_weights:
+  institutional: 1.0
+  media: 0.6
+  retail: 0.4
+  social: 0.3
+
+# Regime thresholds for VIX
+vix_regime_thresholds:
+  low: 12
+  normal: 20
+  elevated: 30
+  extreme: 40
+
+# Divergence thresholds
+divergence_thresholds:
+  slight: 20
+  moderate: 40
+  strong: 60
+
+# ============================================================
+# TWITTER/NITTER CONFIGURATION
+# ============================================================
+
+twitter_config:
+  nitter_instances:
+    - "nitter.privacydev.net"
+    - "nitter.poast.org"
+    - "nitter.1d4.us"
+    - "nitter.kavin.rocks"
+  finance_accounts:
+    - username: "zaborhedge"
+      name: "Zerohedge"
+      type: "news"
+      weight: 0.4
+    - username: "DeItaone"
+      name: "Walter Bloomberg"
+      type: "breaking_news"
+      weight: 0.5
+    - username: "unusual_whales"
+      name: "Unusual Whales"
+      type: "options_flow"
+      weight: 0.4
+    - username: "Fxhedgers"
+      name: "FXHedge"
+      type: "macro"
+      weight: 0.4
+    - username: "StockMKTNewz"
+      name: "Stock Market News"
+      type: "news"
+      weight: 0.3
